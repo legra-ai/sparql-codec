@@ -1,0 +1,46 @@
+[package]
+name = "sparql-codec"
+version = "0.0.1"
+description = "SPARQL 1.2 text to typed syntax: reads the prologue and kind of a statement, with positioned errors"
+authors = ["Jacobus Geluk <jacobus.geluk@dataroad.com>"]
+edition = "2024"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/legra-ai/sparql-codec"
+homepage = "https://legra-ai.github.io/sparql-codec/"
+documentation = "https://docs.rs/sparql-codec"
+readme = "README.md"
+build = "build.rs"
+keywords = ["sparql", "rdf", "parser", "semantic-web"]
+categories = ["parser-implementations", "parsing"]
+include = [
+    "Cargo.toml",
+    "README.md",
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+    "build.rs",
+    "src/**/*.rs",
+    "tests/**/*.rs",
+]
+
+[dependencies]
+sparql-ast = "0.0.1"
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1.12.0"
+
+[build-dependencies]
+rhusky = "2.0.22"
+
+[lints.rust]
+missing_docs = "deny"
+unreachable_pub = "deny"
+
+[lints.rustdoc]
+missing_crate_level_docs = "deny"
+broken_intra_doc_links = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
