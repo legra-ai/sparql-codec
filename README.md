@@ -41,15 +41,44 @@ assert_eq!(error.kind(), HeadErrorKind::RelativeBase);
 assert_eq!(error.position(text).to_string(), "line 1, column 6");
 ```
 
+## Codepoint escapes
+
+This follows the SPARQL 1.2 draft, which decodes `\uXXXX` and `\UXXXXXXXX`
+while parsing, not in a pass over the whole text beforehand
+([escape sequences](https://www.w3.org/TR/sparql12-query/#codepointEscape)).
+
+- They are decoded inside `<...>` and inside the `VERSION` string, once.
+- Anywhere else they are not escapes: a keyword, a prefix or white space
+  written as an escape is an error. In a comment they are ordinary characters.
+- Surrogates and numbers beyond U+10FFFF are errors.
+
+SPARQL 1.1 decoded escapes before parsing, and so did earlier 1.2 drafts.
+Text that relies on that, such as a keyword written in escapes, is rejected.
+
+## Tested against the W3C test suites
+
+The syntax tests of the SPARQL 1.1 and 1.2 suites of
+[`w3c/rdf-tests`](https://github.com/w3c/rdf-tests), at commit `d50a268`
+(21 December 2026), run as part of this crate's tests:
+
+- All 227 positive tests are read, with a query kind for `.rq` files and an
+  update kind for `.ru` files.
+- Of the 145 negative tests, 12 are rejected. The other 133 are accepted
+  because their error comes after the part this crate reads. They are not
+  passes.
+
 ## Limits to know about
 
 - Nothing after the deciding keywords is read or checked. A result does not
   mean the statement is valid. For an update request the kind names the first
-  operation only; later operations may be of other kinds.
+  operation only; later operations, and the declarations between them, are not
+  read.
 - Text with no statement keyword (empty, or a prologue only) is an update
   request with no operation, as the grammar allows.
-- A prefix may be declared once in the prologue, and a `BASE` IRI must have a
-  scheme. Relative IRIs are kept as written.
+- A prefix may be declared once in the prologue. The draft says so for a
+  query; applying it to the prologue of an update request is our reading of
+  the text.
+- A `BASE` IRI must have a scheme. Relative IRIs are kept as written.
 - A byte order mark is not white space; remove it before reading.
 - The reader is a single loop without recursion. Its time and memory grow
   linearly with the input, so limit the size of input you do not trust.
