@@ -21,6 +21,7 @@ include = [
     "build.rs",
     "src/**/*.rs",
     "tests/**/*.rs",
+    "tests/w3c/**",
 ]
 
 [dependencies]
@@ -28,6 +29,8 @@ sparql-ast = "0.0.1"
 thiserror = "2"
 
 [dev-dependencies]
+oxrdf = "0.3.6"
+oxttl = "0.2.6"
 proptest = "1.12.0"
 
 [build-dependencies]
