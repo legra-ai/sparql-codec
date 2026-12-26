@@ -1,6 +1,6 @@
 [package]
 name = "sparql-codec"
-version = "0.0.2"
+version = "0.0.3"
 description = "SPARQL 1.2 text to typed syntax: reads the prologue and kind of a statement, with positioned errors"
 authors = ["Jacobus Geluk <jacobus.geluk@dataroad.com>"]
 edition = "2024"
