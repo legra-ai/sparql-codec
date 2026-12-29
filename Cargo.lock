@@ -509,9 +509,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "sparql-ast"
-version = "0.0.1"
+version = "0.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6045f33a80fd372cee6e9abdfef64b88a33210806680c7932fce5527301d0a6b"
+checksum = "a3436113135e7b1c2121e6ebb26ba0f62b00d2c4c8925bc060657462b19d3055"
 dependencies = [
  "iri-rfc3987",
  "rhusky",
