@@ -25,7 +25,7 @@ include = [
 ]
 
 [dependencies]
-sparql-ast = "0.0.5"
+sparql-ast = "0.0.6"
 thiserror = "2"
 
 [dev-dependencies]
